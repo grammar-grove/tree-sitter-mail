@@ -1,0 +1,140 @@
+====================
+addresses with and without display names
+====================
+From: Ada Lovelace <ada@example.org>
+To: grace@example.org, <alan@example.org>
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (atom_block (atom) (atom)) (email (email_delimiter) (email_address) (email_delimiter)))) (header_email (header_field_email) (header_separator) (mailbox (email_address)) (mailbox_sep) (mailbox (email (email_delimiter) (email_address) (email_delimiter)))))
+
+====================
+field names are case-insensitive
+====================
+FROM: a@b.example
+cc: c@d.example
+REPLY-TO: e@f.example
+sUbJeCt: hi
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (email_address))) (header_email (header_field_email) (header_separator) (mailbox (email_address))) (header_email (header_field_email) (header_separator) (mailbox (email_address))) (header_subject (header_field_subject) (header_separator) (subject)))
+
+====================
+longer field names are not address headers
+====================
+Top: x
+Ccx: y
+Subjects: z
+
+---
+
+(source_file (header_other (header_field) (header_separator) (header_unstructured)) (header_other (header_field) (header_separator) (header_unstructured)) (header_other (header_field) (header_separator) (header_unstructured)))
+
+====================
+dots and quoted strings in display names
+====================
+From: J. R. Doe <j.r@example.org>, "Doe, \"JD\"" <jd@example.org>
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (atom_block (atom) (atom) (atom)) (email (email_delimiter) (email_address) (email_delimiter))) (mailbox_sep) (mailbox (atom_block (quoted_string)) (email (email_delimiter) (email_address) (email_delimiter)))))
+
+====================
+quoted local parts, address literals and non-ASCII addresses
+====================
+To: "a b"@example.org, c@[192.0.2.1], d@localhost, zoë@bücher.example
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (email_address)) (mailbox_sep) (mailbox (email_address)) (mailbox_sep) (mailbox (email_address)) (mailbox_sep) (mailbox (email_address))))
+
+====================
+comments after an address
+====================
+To: a@b.example (Home (old)), c@d.example (x) (y)
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (email_address)) (comment) (mailbox_sep) (mailbox (email_address)) (comment) (comment)))
+
+====================
+groups
+====================
+To: friends: a@b.example, c@d.example;
+Cc: undisclosed-recipients:;, e@f.example
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (atom_block (atom)) (mailbox (email_address)) (mailbox_sep) (mailbox (email_address))) (header_email (header_field_email) (header_separator) (atom_block (atom)) (mailbox_sep) (mailbox (email_address))))
+
+====================
+folding at the start of an address header
+====================
+From:
+  a@b.example
+To: 
+	Ada
+ <ada@example.org>,
+ c@d.example,
+Subject: x
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (email_address))) (header_email (header_field_email) (header_separator) (mailbox (atom_block (atom)) (email (email_delimiter) (email_address) (email_delimiter))) (mailbox_sep) (mailbox (email_address)) (mailbox_sep)) (header_subject (header_field_subject) (header_separator) (subject)))
+
+====================
+empty values with and without a space
+====================
+Subject:
+Subject: 
+From:
+To: 
+X-Note:
+
+---
+
+(source_file (header_subject (header_field_subject) (header_separator)) (header_subject (header_field_subject) (header_separator)) (header_email (header_field_email) (header_separator) ) (header_email (header_field_email) (header_separator) ) (header_other (header_field) (header_separator)))
+
+====================
+folded unstructured values
+====================
+Subject: a long
+	subject
+X-Note:
+ value
+ more
+
+---
+
+(source_file (header_subject (header_field_subject) (header_separator) (subject)) (header_other (header_field) (header_separator) (header_unstructured)))
+
+====================
+values without a space after the colon
+====================
+To:a@b.example
+Subject:x
+X-Note:y
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (email_address))) (header_subject (header_field_subject) (header_separator) (subject)) (header_other (header_field) (header_separator) (header_unstructured)))
+
+====================
+null address
+====================
+From: Mailer <>
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (atom_block (atom)) (email (email_delimiter) (email_delimiter)))))
+
+====================
+mbox envelope line
+====================
+From ada@example.org Thu Jan  1 00:00:00 2026
+From: ada@example.org
+
+---
+
+(source_file (envelope) (header_email (header_field_email) (header_separator) (mailbox (email_address))))

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "mail",
+      "camelcase": "Mail",
+      "scope": "source.mail",
+      "path": ".",
+      "file-types": ["eml"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^(mail|eml)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.2.0",
+    "license": "MIT",
+    "description": "Email grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Steven Xu",
+        "email": "stevenxxiu@gmail.com"
+      },
+      {
+        "name": "Daniel Fichtinger",
+        "email": "daniel@ficd.ca"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-mail"
+    }
+  }
+}

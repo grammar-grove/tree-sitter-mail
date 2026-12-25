@@ -1,0 +1,90 @@
+====================
+paragraphs
+====================
+A: b
+
+first line
+  indented
+
+second
+
+---
+
+(source_file (header_other (header_field) (header_separator) (header_unstructured)) (body_separator) (body (body_block) (body_block)))
+
+====================
+quoted lines
+====================
+A: b
+
+> one
+>two
+> > three
+>>> four
+>
+reply
+
+---
+
+(source_file (header_other (header_field) (header_separator) (header_unstructured)) (body_separator) (body (quote_group (quoted_block (quote_marker) (quote_contents)) (quoted_block (quote_marker) (quote_contents)) (quoted_block (quote_marker) (quoted_block (quote_marker) (quote_contents))) (quoted_block (quote_marker) (quoted_block (quote_marker) (quoted_block (quote_marker) (quote_contents)))) (quoted_block (quote_marker))) (body_block)))
+
+====================
+signature holding a quote and another separator
+====================
+A: b
+
+text
+-- 
+Ada
+> said
+-- 
+more
+
+---
+
+(source_file (header_other (header_field) (header_separator) (header_unstructured)) (body_separator) (body (body_block) (body_signature_separator) (body_signature (quote_group (quoted_block (quote_marker) (quote_contents))))))
+
+====================
+signature without body text
+====================
+A: b
+
+-- 
+Ada
+
+---
+
+(source_file (header_other (header_field) (header_separator) (header_unstructured)) (body_separator) (body (body_signature_separator) (body_signature)))
+
+====================
+two hyphens without a space are text
+====================
+A: b
+
+--
+--x
+
+---
+
+(source_file (header_other (header_field) (header_separator) (header_unstructured)) (body_separator) (body (body_block)))
+
+====================
+headers followed by the separator only
+====================
+A: b
+
+
+---
+
+(source_file (header_other (header_field) (header_separator) (header_unstructured)) (body_separator))
+
+====================
+last body line without a newline
+====================
+A: b
+
+> q
+last
+---
+
+(source_file (header_other (header_field) (header_separator) (header_unstructured)) (body_separator) (body (quote_group (quoted_block (quote_marker) (quote_contents))) (body_block)))
