@@ -21,12 +21,12 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 ## Known limitations
 
 - Only the header block and the body text are parsed. MIME parts, boundaries, transfer encodings and encoded words are
-  plain text.
-- The obsolete forms of RFC 5322 section 4 are not accepted, such as routes in addresses or space around the `@`.
-- A comment is accepted after an address, with one level of nesting, not before it or inside it.
-- An address header is folded between addresses or words of a display name, not inside an address.
-- A message must start with a header (or an mbox `From` line followed by one): a body on its own does not parse.
-- Line endings are LF or CRLF, not CR alone.
+  plain text: a boundary is named by a parameter of an earlier header, which takes an external scanner to follow.
+- Of the obsolete forms of RFC 5322 section 4, space around the `@` and source routes are accepted. Comments or folding
+  inside an address are not: an address is one token.
+- A comment nests one level deep, as the lexer cannot count parentheses.
+- A message starts with a header, an mbox `From` line or the blank line that ends an empty header section. Text without
+  any of these is not a message, and its first line cannot be told from a misspelt header.
 
 ## Develop
 

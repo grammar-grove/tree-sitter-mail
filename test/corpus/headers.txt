@@ -138,3 +138,21 @@ From: ada@example.org
 ---
 
 (source_file (envelope) (header_email (header_field_email) (header_separator) (mailbox (email_address))))
+
+====================
+comments before an address, in a display name and inside brackets
+====================
+To: (home) a@b.example, Jane (work) Doe (again) <(x) j@d.example (y)>
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (comment) (mailbox (email_address)) (mailbox_sep) (mailbox (atom_block (atom) (comment) (atom)) (comment) (email (email_delimiter) (comment) (email_address) (comment) (email_delimiter)))))
+
+====================
+obsolete space around the at sign and source routes
+====================
+To: jane @ example.org, <@relay.example,@b.example:joe@c.example>
+
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (email_address)) (mailbox_sep) (mailbox (email (email_delimiter) (email_address) (email_delimiter)))))

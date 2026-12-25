@@ -16,3 +16,11 @@ sig
   (header_subject (header_field_subject) (header_separator) (subject))
   (body_separator)
   (body (body_block) (quote_group (quoted_block (quote_marker) (quote_contents))) (body_signature_separator) (body_signature)))
+
+====================
+lines ended by CR alone
+====================
+From: a@b.exampleSubject: hi thereHello> quoted-- sig
+---
+
+(source_file (header_email (header_field_email) (header_separator) (mailbox (email_address))) (header_subject (header_field_subject) (header_separator) (subject)) (body_separator) (body (body_block) (quote_group (quoted_block (quote_marker) (quote_contents))) (body_signature_separator) (body_signature)))
