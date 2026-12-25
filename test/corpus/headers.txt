@@ -156,3 +156,20 @@ To: jane @ example.org, <@relay.example,@b.example:joe@c.example>
 ---
 
 (source_file (header_email (header_field_email) (header_separator) (mailbox (email_address)) (mailbox_sep) (mailbox (email (email_delimiter) (email_address) (email_delimiter)))))
+
+====================
+headers after a line that is not one are still read
+====================
+junk
+Subject: x
+
+---
+
+(source_file (header_other (header_field) (header_separator (MISSING ":"))) (header_subject (header_field_subject) (header_separator) (subject)))
+
+====================
+an empty file
+====================
+---
+
+(source_file)

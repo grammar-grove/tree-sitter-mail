@@ -51,7 +51,7 @@ module.exports = grammar({
             optional(seq(NEWLINE, optional(seq($.body_separator, optional($.body))))),
           ),
           // A draft with an empty header section
-          seq($.body_separator, optional($.body)),
+          seq(alias($._leading_separator, $.body_separator), optional($.body)),
         ),
       ),
 
@@ -113,6 +113,7 @@ module.exports = grammar({
     _route: (_) => /@[^<>:\r\n]*:/,
 
     body_separator: (_) => NEWLINE,
+    _leading_separator: (_) => token(prec(-1, NEWLINE)),
 
     body: ($) => choice(seq(repeat1($._body_part), optional($._signature)), $._signature),
 

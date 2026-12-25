@@ -104,8 +104,13 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "body_separator"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_leading_separator"
+                  },
+                  "named": true,
+                  "value": "body_separator"
                 },
                 {
                   "type": "CHOICE",
@@ -645,6 +650,17 @@
     "body_separator": {
       "type": "PATTERN",
       "value": "\\r\\n?|\\n"
+    },
+    "_leading_separator": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": -1,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\r\\n?|\\n"
+        }
+      }
     },
     "body": {
       "type": "CHOICE",
